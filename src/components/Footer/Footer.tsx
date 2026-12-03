@@ -1,12 +1,10 @@
 import Box from '@mui/material/Box'
-import IconButton from '@mui/material/IconButton'
 import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined'
+import { Link as RouterLink } from 'react-router-dom'
+import { ROUTES } from '../../config/routes'
 import { glass } from '../../theme'
-
-const footerLinks = ['Privacy Policy', 'Terms of Service', 'Data Sources', 'API Documentation']
 
 export function Footer() {
   return (
@@ -53,23 +51,21 @@ export function Footer() {
           </Typography>
         </Box>
 
-        <Stack
-          direction="row"
-          spacing={3}
-          alignItems="center"
-          flexWrap="wrap"
-          useFlexGap
-          sx={{ minWidth: 0, maxWidth: '100%' }}
+        <Link
+          component={RouterLink}
+          to={ROUTES.sources}
+          underline="hover"
+          sx={{
+            fontSize: '0.85rem',
+            color: 'text.secondary',
+            display: 'inline-flex',
+            alignItems: 'center',
+            minHeight: 44,
+            px: 1,
+          }}
         >
-          {footerLinks.map((entry) => (
-            <Link key={entry} href="#" underline="hover" sx={{ fontSize: '0.85rem', color: 'text.secondary' }}>
-              {entry}
-            </Link>
-          ))}
-          <IconButton aria-label="Share" size="small" sx={{ color: 'text.secondary' }}>
-            <ShareOutlinedIcon fontSize="small" />
-          </IconButton>
-        </Stack>
+          Data Sources
+        </Link>
       </Stack>
     </Box>
   )
